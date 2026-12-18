@@ -41,8 +41,9 @@ describe('seriesToChartData', () => {
 })
 
 describe('getSeriesColor', () => {
-  it('returns a hex string', () => {
-    expect(getSeriesColor(0)).toMatch(/^#[0-9a-fA-F]{6}$/)
+  it('returns a theme CSS variable reference', () => {
+    // Colors live in index.css (--chart-1..6) so they follow the theme.
+    expect(getSeriesColor(0)).toMatch(/^var\(--chart-[1-6]\)$/)
   })
 
   it('wraps around when index exceeds palette length', () => {
