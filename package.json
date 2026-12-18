@@ -20,7 +20,7 @@
     "react-dom": "^19.2.4",
     "recharts": "^3.8.1",
     "tailwindcss": "^4.2.2",
-    "zod": "^4.3.6",
+    "zod": "^4.6.7",
     "zustand": "^5.0.12"
   },
   "lint-staged": {
@@ -38,7 +38,7 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
-    "@vitest/ui": "^4.1.2",
+    "@vitest/ui": "^4.1.12",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
@@ -48,9 +48,9 @@
     "lint-staged": "^16.4.0",
     "msw": "^2.12.14",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.57.0",
-    "vite": "^8.0.1",
-    "vitest": "^4.1.2"
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
   },
   "msw": {
     "workerDirectory": [

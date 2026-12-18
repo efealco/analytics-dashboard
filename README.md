@@ -1,5 +1,9 @@
 # Analytics Dashboard
 
+[![CI](https://github.com/efealco/analytics-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/efealco/analytics-dashboard/actions/workflows/ci.yml)
+
+**[Live demo](https://efealco.github.io/analytics-dashboard/)** — runs entirely in the browser with MSW-mocked data.
+
 <p align="center">
   <img src="./docs/img/img01.png" alt="Dashboard Screenshot" width="900"/>
   <br/>
@@ -14,7 +18,7 @@ but decisions that hold up at scale.
 
 | Concern         | Choice                        |
 |-----------------|-------------------------------|
-| Framework       | React 18 + TypeScript         |
+| Framework       | React 19 + TypeScript         |
 | Build           | Vite                          |
 | Server state    | TanStack Query                |
 | UI state        | Zustand                       |
