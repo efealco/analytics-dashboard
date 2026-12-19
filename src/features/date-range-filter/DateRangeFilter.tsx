@@ -13,29 +13,13 @@ export function DateRangeFilter() {
   const setPreset = useDashboardStore(s => s.setPreset)
 
   return (
-    <div style={{
-      display: 'flex', gap: 2,
-      background: '#ECEEF2',
-      padding: '3px',
-      borderRadius: '10px',
-    }}>
+    <div className="segmented" role="group" aria-label="Date range">
       {PRESETS.map(({ label, value }) => (
         <button
           key={value}
+          type="button"
+          aria-pressed={preset === value}
           onClick={() => setPreset(value)}
-          style={{
-            background: preset === value ? '#fff' : 'transparent',
-            color: preset === value ? 'var(--text-primary)' : 'var(--text-muted)',
-            border: preset === value ? '1px solid var(--border)' : '1px solid transparent',
-            boxShadow: preset === value ? '0 1px 3px rgba(0,0,0,.08)' : 'none',
-            borderRadius: 7,
-            padding: '4px 12px',
-            fontSize: 12,
-            fontWeight: preset === value ? 500 : 400,
-            cursor: 'pointer',
-            transition: 'all .12s',
-            fontFamily: 'var(--font-sans)',
-          }}
         >
           {label}
         </button>
