@@ -56,7 +56,7 @@ export function SummaryHeaderSkeleton() {
     }}>
       {Array.from({ length: 6 }).map((_, i) => (
         <div key={i} style={{
-          background: '#fff', border: '1px solid var(--border)',
+          background: 'var(--bg-card)', border: '1px solid var(--border)',
           borderRadius: 'var(--radius-lg)', padding: '1rem',
           display: 'flex', flexDirection: 'column', gap: 10,
         }}>

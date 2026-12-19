@@ -1,11 +1,13 @@
+import { useState } from 'react'
 import { Providers } from '@/app/providers'
 import { Sidebar } from '@/shared/ui/Sidebar'
-import { DateRangeFilter } from '@/features/date-range-filter/DateRangeFilter'
-import { WidgetRenderer } from '@/widgets'
-import { SummaryHeader } from '@/widgets'
-import { StatKpiWidget } from '@/widgets'
-import { TrafficBarWidget } from '@/widgets'
-import { ChannelsTableWidget } from '@/widgets'
+import { DateRangeFilter, useDashboardStore } from '@/features/date-range-filter'
+import { ThemeToggle, useApplyTheme } from '@/features/theme-toggle'
+import { AiSettingsControl } from '@/features/ai-settings'
+import { AskYourData, PinnedCharts } from '@/features/ai-ask-data'
+import { AiInsights } from '@/features/ai-insights'
+import { AnomalyPanel } from '@/features/ai-anomalies'
+import { WidgetRenderer, SummaryHeader, StatKpiWidget, TrafficBarWidget, ChannelsTableWidget } from '@/widgets'
 import type { WidgetDefinition } from '@/entities/dashboard'
 
 const metricWidgets: WidgetDefinition[] = [
@@ -44,18 +46,24 @@ const metricWidgets: WidgetDefinition[] = [
 ]
 
 function DashboardContent() {
-  return (
-    <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const preset = useDashboardStore(s => s.preset)
 
-      <div className="page-header">
+  return (
+    <div className="page-container">
+      <header className="page-header">
         <div>
           <h1 className="page-title">Overview</h1>
           <p className="page-subtitle">
             Track your key metrics and performance
           </p>
         </div>
-        <DateRangeFilter />
-      </div>
+        <div className="header-actions">
+          <AiSettingsControl open={settingsOpen} onOpenChange={setSettingsOpen} />
+          <ThemeToggle />
+          <DateRangeFilter />
+        </div>
+      </header>
 
       <SummaryHeader />
 
@@ -66,18 +74,9 @@ function DashboardContent() {
       </div>
 
       <div className="grid-3 grid-section">
-        <StatKpiWidget config={{
-          statKey: 'bounceRate',
-          label: 'Bounce rate'
-        }} />
-        <StatKpiWidget config={{
-          statKey: 'conversionRate',
-          label: 'Conversion rate'
-        }} />
-        <StatKpiWidget config={{
-          statKey: 'avgSessionSec',
-          label: 'Avg session'
-        }} />
+        <StatKpiWidget config={{ statKey: 'bounceRate', label: 'Bounce rate' }} />
+        <StatKpiWidget config={{ statKey: 'conversionRate', label: 'Conversion rate' }} />
+        <StatKpiWidget config={{ statKey: 'avgSessionSec', label: 'Avg session' }} />
         <TrafficBarWidget />
       </div>
 
@@ -85,6 +84,34 @@ function DashboardContent() {
         <ChannelsTableWidget />
       </div>
 
+      <AskYourData onOpenSettings={() => setSettingsOpen(true)} />
+      <PinnedCharts />
+
+      <section className="ai-section" aria-labelledby="insights-title">
+        <div className="section-head">
+          <h2 id="insights-title" className="section-title">AI insights</h2>
+          <p className="section-subtitle">
+            Anomalies are found in code. Claude explains them and writes the narrative.
+          </p>
+        </div>
+        <div className="grid-2">
+          <AiInsights preset={preset} />
+          <AnomalyPanel preset={preset} />
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function Shell() {
+  useApplyTheme()
+  return (
+    <div className="app-shell">
+      <a href="#main" className="sr-only">Skip to content</a>
+      <Sidebar />
+      <main id="main" className="app-main" tabIndex={-1}>
+        <DashboardContent />
+      </main>
     </div>
   )
 }
@@ -92,12 +119,7 @@ function DashboardContent() {
 export default function App() {
   return (
     <Providers>
-      <div className="app-shell">
-        <Sidebar />
-        <main className="app-main">
-          <DashboardContent />
-        </main>
-      </div>
+      <Shell />
     </Providers>
   )
 }

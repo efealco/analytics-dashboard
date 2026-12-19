@@ -1,0 +1,5 @@
+export { AiInsights } from './ui/AiInsights'
+export { buildInsightsSnapshot } from './model/snapshot'
+export type { InsightsSnapshot } from './model/snapshot'
+export { INSIGHTS_SYSTEM_PROMPT } from './model/prompt'
+export { demoInsightsNarrative } from './model/demo'
