@@ -65,15 +65,30 @@ function DashboardContent() {
         </div>
       </header>
 
+      <AskYourData onOpenSettings={() => setSettingsOpen(true)} />
+
+      <section className="ai-section" aria-labelledby="insights-title">
+        <div className="section-head">
+          <h2 id="insights-title" className="section-title">AI insights</h2>
+          <p className="section-subtitle">
+            Anomalies are found in code. Claude explains them and writes the narrative.
+          </p>
+        </div>
+        <div className="grid-2 grid-start">
+          <AiInsights preset={preset} />
+          <AnomalyPanel preset={preset} />
+        </div>
+      </section>
+
       <SummaryHeader />
 
-      <div className="grid-3">
+      <div className="grid-3 grid-start">
         {metricWidgets.map((def, i) => (
           <WidgetRenderer key={i} definition={def} />
         ))}
       </div>
 
-      <div className="grid-3 grid-section">
+      <div className="grid-3 grid-start grid-section">
         <StatKpiWidget config={{ statKey: 'bounceRate', label: 'Bounce rate' }} />
         <StatKpiWidget config={{ statKey: 'conversionRate', label: 'Conversion rate' }} />
         <StatKpiWidget config={{ statKey: 'avgSessionSec', label: 'Avg session' }} />
@@ -84,21 +99,7 @@ function DashboardContent() {
         <ChannelsTableWidget />
       </div>
 
-      <AskYourData onOpenSettings={() => setSettingsOpen(true)} />
       <PinnedCharts />
-
-      <section className="ai-section" aria-labelledby="insights-title">
-        <div className="section-head">
-          <h2 id="insights-title" className="section-title">AI insights</h2>
-          <p className="section-subtitle">
-            Anomalies are found in code. Claude explains them and writes the narrative.
-          </p>
-        </div>
-        <div className="grid-2">
-          <AiInsights preset={preset} />
-          <AnomalyPanel preset={preset} />
-        </div>
-      </section>
     </div>
   )
 }

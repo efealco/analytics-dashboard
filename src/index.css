@@ -255,7 +255,7 @@ html, body, #root {
 .badge-up   { background: var(--success-light); color: var(--success); }
 .badge-down { background: var(--danger-light); color: var(--danger); }
 .badge-ai {
-  background: var(--accent-light); color: var(--accent); font-size: 11px;
+  background: var(--accent-light); color: #0B5CB8; font-size: 11px;
   padding: 2px 8px; border-radius: 99px; font-weight: 500;
 }
 .stat-card {
@@ -300,7 +300,9 @@ html, body, #root {
 .grid-4 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .grid-3 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid-start { align-items: start; }
 .grid-section { margin-top: 1.25rem; }
+.page-header + .ai-section { margin-top: 0; }
 .summary-grid { margin-bottom: 1.75rem; }
 
 /* ── Skeletons ─────────────────────────────────────────── */
@@ -361,6 +363,12 @@ html, body, #root {
 }
 .radio-option[data-checked='true'] { border-color: var(--accent); background: var(--accent-light); }
 .radio-option small { display: block; color: var(--text-muted); font-size: 12px; }
+
+/* White text on the dark-theme accent needs a deeper fill to reach AA. */
+:root[data-theme='dark'] .btn-primary { background: #1F6FD6; border-color: #1F6FD6; color: #fff; }
+
+/* AI badge text needs AA contrast on the light tint (dark theme keeps its own). */
+:root[data-theme='dark'] .badge-ai { color: #8CC0FF; }
 
 /* ── Responsive ────────────────────────────────────────── */
 @media (max-width: 900px) {
