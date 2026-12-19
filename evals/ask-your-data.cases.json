@@ -1,0 +1,18 @@
+{
+  "$comment": "Offline eval cases for 'Ask your data'. expect lists the fields the chart spec must have. Omitted fields are not checked.",
+  "cases": [
+    { "question": "How did revenue trend over time?", "expect": { "chartType": "line", "metric": "revenue", "dimension": "date", "dateRange": "all" } },
+    { "question": "Which channel converts best?", "expect": { "chartType": "bar", "metric": "channel_conversion", "dimension": "channel" } },
+    { "question": "Show active users as an area chart", "expect": { "chartType": "area", "metric": "active_users", "dimension": "date" } },
+    { "question": "What is the latest revenue?", "expect": { "chartType": "kpi", "metric": "revenue", "dimension": "date" } },
+    { "question": "Compare visitors by channel for Facebook and Dev.to", "expect": { "chartType": "bar", "metric": "channel_visitors", "dimension": "channel", "channels": ["Facebook", "Dev.to"] } },
+    { "question": "Revenue for the last 30 days", "expect": { "chartType": "line", "metric": "revenue", "dateRange": "30d" } },
+    { "question": "Sales from the last quarter as an area chart", "expect": { "chartType": "area", "metric": "sales_current", "dateRange": "90d" } },
+    { "question": "Previous period sales trend", "expect": { "chartType": "line", "metric": "sales_previous", "dimension": "date" } },
+    { "question": "Which source drove the most sales?", "expect": { "chartType": "bar", "metric": "channel_sales", "dimension": "channel" } },
+    { "question": "Show sessions per channel", "expect": { "chartType": "bar", "metric": "channel_visitors", "dimension": "channel" } },
+    { "question": "How many users did we have this week?", "expect": { "chartType": "line", "metric": "active_users", "dateRange": "7d" } },
+    { "question": "Top channels by revenue this month", "expect": { "chartType": "bar", "metric": "channel_revenue", "dimension": "channel", "dateRange": "30d" } },
+    { "question": "Current total revenue right now", "expect": { "chartType": "kpi", "metric": "revenue", "dimension": "date" } }
+  ]
+}

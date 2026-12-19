@@ -100,7 +100,7 @@ export function AskYourData({ onOpenSettings }: AskYourDataProps) {
               ? 'Demo mode: answers come from built-in fixtures, so no key is needed.'
               : 'Live mode: your key is used from this browser only and sent to api.anthropic.com.'}
           </p>
-          <div className="ai-chips" aria-label="Example questions">
+          <div className="ai-chips" role="group" aria-label="Example questions">
             {EXAMPLE_QUESTIONS.map(example => (
               <button key={example} type="button" className="chip" onClick={() => void ask(example)} disabled={loading}>
                 {example}

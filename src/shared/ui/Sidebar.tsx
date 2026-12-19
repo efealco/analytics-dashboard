@@ -42,11 +42,11 @@ export function Sidebar() {
         <div className="sidebar-user">
           <div className="sidebar-avatar" aria-hidden="true">ME</div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 12, fontWeight: 500, color: '#C8CDD8',
+            <div style={{ fontSize: 12, fontWeight: 500, color: '#E4E7EC',
               overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               My Account
             </div>
-            <div style={{ fontSize: 11, color: '#4B5160' }}>Admin</div>
+            <div style={{ fontSize: 11, color: '#9AA3B2' }}>Admin</div>
           </div>
         </div>
       </div>

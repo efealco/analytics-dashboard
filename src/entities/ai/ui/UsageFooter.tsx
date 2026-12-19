@@ -12,7 +12,7 @@ export function UsageFooter({ usage, label }: { usage: AiUsage | null; label: st
     ? ` · cache hit ${fmt(usage.cacheReadTokens)} tok`
     : usage.cacheWriteTokens > 0 ? ` · cache write ${fmt(usage.cacheWriteTokens)} tok` : ''
   return (
-    <p className="ai-usage" aria-label={`${label} token usage`}>
+    <p className="ai-usage">
       {label} · in {fmt(usage.inputTokens)} · out {fmt(usage.outputTokens)}{cache}
       {usage.estimated ? ' · estimated (demo)' : ''}
     </p>

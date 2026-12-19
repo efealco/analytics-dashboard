@@ -111,7 +111,7 @@ export function AiInsights({ preset }: AiInsightsProps) {
           </p>
         )}
 
-        <div className="ai-text" aria-busy={streaming} aria-live="polite" aria-label="Generated insights">
+        <div className="ai-text" role="region" aria-label="Generated insights" aria-busy={streaming} aria-live="polite">
           {text}
         </div>
 
